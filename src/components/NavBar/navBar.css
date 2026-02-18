@@ -1,0 +1,7 @@
+.navBar-ul {
+  display: flex;
+}
+
+.navBar-logo {
+  width: 50px;
+}

@@ -8,7 +8,7 @@ export default function Favorites() {
     <div>
       Favorites Aqui
       {favorites && favorites.length > 0 ? (
-        <Card content={favorites} />
+        <Card content={favorites} size={"small"} />
       ) : (
         <p>No Favorites yet</p>
       )}

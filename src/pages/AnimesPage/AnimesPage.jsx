@@ -1,15 +1,12 @@
 import React, { useEffect, useState } from "react";
-import NavBar from "../../components/NavBar/NavBar";
+
+import Banner from "../../components/Banner/Banner";
+import Card from "../../components/Card/Card";
+import Sidebar from "../../components/SideBar/Sidebar";
+import Search from "../../components/Search/Search";
 
 import { getCharactersAnimeAPI, getTopAnimesAPI } from "../../services/Animes";
-import Card from "../../components/Card/Card";
-import BannerAnime from "../../components/BannerAnime/BannerAnime";
-import Search from "../../components/Search/Search";
-import Banner from "../../components/Banner/Banner";
 import { useFavorites } from "../../context/FavoritesContext";
-import Favorites from "../../components/Favorites/Favorites";
-import { Outlet } from "react-router-dom";
-import Sidebar from "../../components/SideBar/Sidebar";
 import { useType } from "../../context/TypeContext";
 
 export default function AnimesPage() {
@@ -48,29 +45,33 @@ export default function AnimesPage() {
   }
 
   return (
-    <div>
-      <hr />
-      <Search type={"anime"} />
-      <hr />
-      {animes && animes.length > 0 ? (
-        <Banner contentBanner={animes.slice(0, 3)} type="anime" />
-      ) : (
-        <p>Loading</p>
-      )}
-      <Sidebar />
-      <hr />
-      {animes && animes.length > 0 ? (
-        <Card content={animes} type={"anime"} />
-      ) : (
-        <p>Loading Animes</p>
-      )}
-      <hr />
-      <div>
-        {characters && characters.length > 0 ? (
-          <Card content={characters} type={"person"} />
+    <div className="page-container">
+      <div className="page_banner-container">
+        {animes && animes.length > 0 ? (
+          <Banner contentBanner={animes.slice(0, 3)} type="anime" />
         ) : (
           <p>Loading</p>
         )}
+      </div>
+
+      <div className="page_sidebar-container">
+        <Sidebar />
+      </div>
+
+      <div className="page_content-container">
+        {animes && animes.length > 0 ? (
+          <Card content={animes} type={"anime"} />
+        ) : (
+          <p>Loading Animes</p>
+        )}
+
+        <div>
+          {characters && characters.length > 0 ? (
+            <Card content={characters} type={"person"} />
+          ) : (
+            <p>Loading</p>
+          )}
+        </div>
       </div>
     </div>
   );

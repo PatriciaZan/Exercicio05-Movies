@@ -11,8 +11,12 @@ import "swiper/css/pagination";
 
 import "./card.css";
 
-export default function Card({ content, type }) {
+export default function Card({ content, type, size }) {
   const navigate = useNavigate();
+
+  const cardClass = size === "small" ? "movie-card card-small" : "movie-card";
+  const movieClass =
+    size === "small" ? "movie-slide movie-slide-small" : "movie-slide";
 
   const getImagSrc = (item) => {
     // JIKAN
@@ -49,17 +53,17 @@ export default function Card({ content, type }) {
         spaceBetween={10}
         slidesPerView={"auto"}
         navigation
-        // breakpoints={{
-        //   // Responsividade
-        //   320: { slidesPerView: 2 },
-        //   768: { slidesPerView: 3 },
-        //   1024: { slidesPerView: 5 },
-        // }}
+        breakpoints={{
+          //   // Responsividade
+          320: { spaceBetween: 5 },
+          //   768: { slidesPerView: 3 },
+          //   1024: { slidesPerView: 5 },
+        }}
         loop={true}
       >
         {content.map((item) => (
-          <SwiperSlide className="movie-slide">
-            <div className="movie-card">
+          <SwiperSlide className={movieClass ? movieClass : "movie-slide"}>
+            <div className={cardClass ? cardClass : "movie-card"}>
               {type === "person" ? (
                 <></>
               ) : (

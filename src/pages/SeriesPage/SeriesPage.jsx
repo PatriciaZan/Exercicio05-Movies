@@ -2,13 +2,12 @@ import React, { useEffect, useState } from "react";
 
 import "../pages.css";
 
-import { getTopRatedSeriesAPI, getTopSeriesAPI } from "../../services/Series";
 import Banner from "../../components/Banner/Banner";
 import Card from "../../components/Card/Card";
-import Search from "../../components/Search/Search";
-import { useFavorites } from "../../context/FavoritesContext";
-import Favorites from "../../components/Favorites/Favorites";
 import Sidebar from "../../components/SideBar/Sidebar";
+
+import { getTopRatedSeriesAPI, getTopSeriesAPI } from "../../services/Series";
+import { useFavorites } from "../../context/FavoritesContext";
 import { useType } from "../../context/TypeContext";
 
 export default function SeriesPage() {

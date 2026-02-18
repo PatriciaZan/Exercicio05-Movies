@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from "react";
-import NavBar from "../../components/NavBar/NavBar";
+
+import "../pages.css";
+
+import Banner from "../../components/Banner/Banner";
+import Card from "../../components/Card/Card";
+import Genres from "../../components/Genres/Genres";
+import Sidebar from "../../components/SideBar/Sidebar";
 
 import { getTopMovies, getTopRatedMovies } from "../../services/Movies";
-import Card from "../../components/Card/Card";
-import Banner from "../../components/Banner/Banner";
-import Genres from "../../components/Genres/Genres";
-import Search from "../../components/Search/Search";
-import Favorites from "../../components/Favorites/Favorites";
 import { useFavorites } from "../../context/FavoritesContext";
-import { Outlet } from "react-router-dom";
-import Sidebar from "../../components/SideBar/Sidebar";
 import { useType } from "../../context/TypeContext";
 
 import "./moviesPage.module.css";
@@ -50,35 +49,36 @@ export default function MoviesPage() {
   }
 
   return (
-    <div className="outlet-container">
-      {/* <NavBar /> */}
-      <Search type="movies" />
+    <div className="page-container">
+      <div className="page_banner-container">
+        {movies && movies.length > 0 ? (
+          <Banner contentBanner={movies.slice(0, 3)} type={"movie"} />
+        ) : (
+          <p>Loading</p>
+        )}
+      </div>
 
-      {movies && movies.length > 0 ? (
-        <Banner contentBanner={movies.slice(0, 3)} type={"movie"} />
-      ) : (
-        <p>Loading</p>
-      )}
-      <Sidebar />
-      <div>
+      <div className="page_sidebar-container">
+        <Sidebar />
+      </div>
+
+      <div className="page_content-container">
         Top Movies
         {movies && movies.length > 0 ? (
           <Card content={movies} type={"movie"} />
         ) : (
           <p>Loading</p>
         )}
+        <div>
+          Top Movies
+          {topRated && topRated.length > 0 ? (
+            <Card content={topRated} />
+          ) : (
+            <p>Loading</p>
+          )}
+        </div>
+        <Genres />
       </div>
-
-      <div className="Card-Container">
-        Top Movies
-        {topRated && topRated.length > 0 ? (
-          <Card content={topRated} />
-        ) : (
-          <p>Loading</p>
-        )}
-      </div>
-
-      <Genres />
     </div>
   );
 }

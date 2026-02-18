@@ -26,6 +26,10 @@
   justify-content: center;
 }
 
+.movie-slide-small {
+  width: 100px !important;
+}
+
 .movie-card {
   position: relative;
   cursor: pointer;
@@ -35,7 +39,7 @@
 }
 
 .movie-card img {
-  height: 200px;
+  height: 300px;
   /* width: 100%; */
   aspect-ratio: 2/3;
   object-fit: cover;
@@ -47,6 +51,7 @@
 
 /* --- EFEITO DE HOVER --- */
 .movie-slide:hover {
+  border-radius: 8px;
   transform: scale(1.2);
   z-index: 10000;
 }
@@ -89,4 +94,18 @@
 .carousel-container:hover .swiper-button-prev {
   opacity: 1;
   color: white;
+}
+/* .page_sidebar-container .movie-slide {
+  width: 100px !important;
+}
+.page_sidebar-container .movie-slide img {
+  height: 150px !important; 
+} 
+*/
+
+.card-small {
+  width: 100px;
+}
+.card-small img {
+  height: 150px;
 }
