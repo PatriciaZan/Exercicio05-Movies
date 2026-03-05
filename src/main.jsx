@@ -8,6 +8,7 @@ import SeriesPage from "./pages/SeriesPage/SeriesPage.jsx";
 import AnimesPage from "./pages/AnimesPage/AnimesPage.jsx";
 import About from "./components/About/About.jsx";
 import Favorites from "./components/Favorites/Favorites.jsx";
+import AboutTest from "./components/About/AboutTest.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>

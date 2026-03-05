@@ -15,11 +15,11 @@ export default function AboutPage() {
 
   const [details, setDetails] = useState([]);
 
-  console.log("ABOUT DATA: ", state);
+  //console.log("ABOUT DATA: ", state);
 
-  // !
+  // ! page type
   const { type } = useType();
-  console.log("TYPE: ", type);
+  //console.log("TYPE: ", type);
 
   const getImagSrc = (item) => {
     // JIKAN
@@ -53,7 +53,7 @@ export default function AboutPage() {
         setDetails(resDetailSerie);
       } else {
         const resDetailAnime = await getDetailsAnimeAPI(itemId);
-        setDetails(resDetailAnime);
+        setDetails(resDetailAnime.data);
       }
 
       //setLoading(false);
@@ -77,9 +77,24 @@ export default function AboutPage() {
     <div>
       About
       <NavLink to={`${type}`}>X</NavLink>
-      <img style={{ width: "100px" }} src={getImagSrc(details)} alt="" />
-      <p></p>
-      {/* <p>{item.title}</p> */}
+      <div>
+        <div>
+          Image/Poster
+          <img style={{ width: "100px" }} src={getImagSrc(details)} alt="" />
+        </div>
+
+        <div>
+          <p>{details.title ? details.title : details.name}</p>
+          <span>tagline</span>
+          <span>Status</span>
+        </div>
+
+        <div>genres</div>
+
+        <div>
+          <p>Overview</p>
+        </div>
+      </div>
     </div>
   );
 }
